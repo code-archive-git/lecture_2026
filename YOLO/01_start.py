@@ -6,5 +6,14 @@
 #  ctrl + shift + p 눌러서 python select interpreter 선택
 # print('Hello, Python')
 
+import torch
+import torchvision
+from ultralytics import YOLO
+from pathlib import Path
+
+
 # 이미지 주소
-img_url = '"https://ultralytics.com/images/bus.jpg'
+img_url = 'https://ultralytics.com/images/bus.jpg'
+print(f'PyTourch 버전 : {torch.__version__}')
+print(f'PyTorch vision 버전 : {torchvision.__version__}')
+print(f'GPU 사용 여부 : {torch.cuda.is_available()}')

@@ -27,14 +27,34 @@ results = model.predict(
 )
 # results 는 예측 결과가 들어있는 객체(여러장의 이미지를 예측할수도 있기에 리스트에 담아서 전달)
 # print(results[0])
+"""
 print(f'이미지 경로 : {results[0].path}')
 print(f'걸린시간 : {results[0].speed}')
 print(f'원본데이터크기 : {results[0].orig_shape}')
 print(f'클래스이름사전 : {results[0].names}')
 print(f'탐지정보 : {results[0].boxes}')
-
+"""
 fig,ax = plt.subplots(figsize=(10,8))
-ax.imshow(results[0].orig_img)
+ax.imshow(results[0].orig_img) # 원본버스사진
+
+boxes = results[0].boxes
+
+for box in boxes:
+    # [[0.0, 230.4813995361328, 803.1958618164062, 750.6968383789062, 0.8806002140045166, 5.0]]
+    #좌측 상단 꼭지점(x1,y1), 우측하단 꼭지점(x2,y2), 확신도, 분류번호
+    x1,y1,x2,y2,conf,cls_id = box.data.tolist()[0]
+    # [401.5979309082031, 490.589111328125, 803.1958618164062, 520.2154541015625]
+    # 중심점(x,y),넓이,높이
+    x,y,w,h = box.xywh.tolist()[0]
+    print(results[0].names[cls_id])
+    rect = patches.Rectangle(
+        (x1,y1),w,h,
+        linewidth=3, # 선 두께
+        edgecolor='lime', # 선 색상
+        facecolor='none' # 안쪽 채우기 없음
+    )
+    ax.add_patch(rect)
+
 
 plt.axis('off')
 plt.show()

@@ -65,8 +65,7 @@ for box in boxes:
         label_text, # 들어갈 텍스트
         color='white',  # 글자색상
         fontsize=12,    # 글자크기
-        backgroundcolor=colors[cls_id], # 배경색
-        
+        backgroundcolor=colors[cls_id], # 배경색        
     )
 
 plt.axis('off')

@@ -17,3 +17,16 @@ img_url = 'https://ultralytics.com/images/bus.jpg'
 print(f'PyTourch 버전 : {torch.__version__}')
 print(f'PyTorch vision 버전 : {torchvision.__version__}')
 print(f'GPU 사용 여부 : {torch.cuda.is_available()}')
+
+# 1. 사용할 모델을 지정
+model = YOLO('yolo26n.pt') # 모델이 있으면 사용하고, 없으면 다운로드 받는다.
+
+results = model.predict(
+    img_url,    # 감지할 이미지
+    save=True,  # 저장여부
+    project='run/Myproject',    #저장할 경로
+    name='result',  # 최종 폴더
+    conf=0.5,   # 확률이 0.5 이상인 객체만 알려줌
+    exist_ok=True   # 덮어쓰기 여부
+)
+# rus/detect/run/Myproject/result 폴더에 저장 된다.

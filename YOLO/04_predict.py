@@ -22,4 +22,16 @@ results = model.predict(
     exist_ok=True # 덮어쓰기 여부
 )
 
-print(results)
+# 분류 모델의 반환정보(탐지모델과는 다르다.)
+idx = results[0].probs.top1
+print(f'확률이 가장 높은 class idx : {idx}')
+print(f'1 순위의 확신도 : {results[0].probs.top1conf}')
+print(f'확률이 높은 5개 class : {results[0].probs.top5}')
+print(f'1~5 순위의 확신도 : {results[0].probs.top5conf}')
+print(f'클래스 이름들 : {results[0].names}')
+print(f'원본데이터(numpy) : {results[0].orig_img.shape}')
+
+plt.title(results[0].names[idx])
+plt.imshow(results[0].orig_img)
+plt.axis('off')
+plt.show()

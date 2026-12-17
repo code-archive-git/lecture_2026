@@ -58,6 +58,16 @@ for box in boxes:
     )
     ax.add_patch(rect) # 생성한 그림 객체를 기존 이미지에 덧붙임
 
+    # 무엇을 찾았는지 확신도는 얼마나 되는지 표시
+    label_text = f'{cls_name}({conf:.2f})'
+    ax.text(
+        x1,y1, #글자의 좌측 모서리 좌표
+        label_text, # 들어갈 텍스트
+        color='white',  # 글자색상
+        fontsize=12,    # 글자크기
+        backgroundcolor='blue', # 배경색
+        
+    )
 
 plt.axis('off')
 plt.show()

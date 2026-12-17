@@ -46,14 +46,17 @@ for box in boxes:
     # [401.5979309082031, 490.589111328125, 803.1958618164062, 520.2154541015625]
     # 중심점(x,y),넓이,높이
     x,y,w,h = box.xywh.tolist()[0]
-    print(results[0].names[cls_id])
+
+    cls_name = results[0].names[cls_id]    # cls_id 로 분류 이름 찾기
+    colors = {0:'purple',5:'green'} # cls_id 에 따른 색상
+
     rect = patches.Rectangle(
-        (x1,y1),w,h,
+        (x1,y1),w,h,    # 좌측 상단 지점,넓이,높리
         linewidth=3, # 선 두께
-        edgecolor='lime', # 선 색상
+        edgecolor=colors[cls_id], # 선 색상
         facecolor='none' # 안쪽 채우기 없음
     )
-    ax.add_patch(rect)
+    ax.add_patch(rect) # 생성한 그림 객체를 기존 이미지에 덧붙임
 
 
 plt.axis('off')

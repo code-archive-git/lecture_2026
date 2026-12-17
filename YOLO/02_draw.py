@@ -61,11 +61,11 @@ for box in boxes:
     # 무엇을 찾았는지 확신도는 얼마나 되는지 표시
     label_text = f'{cls_name}({conf:.2f})'
     ax.text(
-        x1,y1, #글자의 좌측 모서리 좌표
+        x1+7,y1-10, #글자의 좌측 모서리 좌표
         label_text, # 들어갈 텍스트
         color='white',  # 글자색상
         fontsize=12,    # 글자크기
-        backgroundcolor='blue', # 배경색
+        backgroundcolor=colors[cls_id], # 배경색
         
     )
 

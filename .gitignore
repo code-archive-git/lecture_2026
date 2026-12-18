@@ -5,3 +5,7 @@ data/*
 fashion_mnist/**
 runs/**
 yolo26n*
+dataset/source/**
+dataset/test/**
+dataset/train/**
+dataset/valid/**

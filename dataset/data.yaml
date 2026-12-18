@@ -1,0 +1,14 @@
+path: dataset
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['mic']
+
+roboflow:
+  workspace: zer0-box
+  project: mic-detect
+  version: 1
+  license: Platform Dataset License 1.0
+  url: https://universe.roboflow.com/zer0-box/mic-detect/dataset/1

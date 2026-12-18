@@ -38,7 +38,12 @@ while True:
     # 사람이 탐지되면 print() 로  '사람이 나타났다' 를 출력
     if len(results[0].boxes.xyxy.tolist()) > 0:
         if i%60==0:
-            print('사람 감지')
+            now = datetime.now()
+            print(now)
+            formatted_now = now.strftime("%Y_%m_%d_%H%M%S")
+            file_name = f'{save_path}/{formatted_now}.jpg'
+            cv2.imwrite(file_name,frame) # 파일명, 저장할 frame
+            print('사람 감지, 캡처됨')
 
 
     # YOLO 가 탐지한 화면을 보여주기

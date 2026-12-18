@@ -27,7 +27,20 @@ while True:
         break
 
     # YOLO 를 이용해서 사람을 탐지
+    results = model.predict(
+        frame,
+        conf=0.5,
+        show=False,
+        verbose=False,
+        classes=[0]
+    )
+
     # 사람이 탐지되면 print() 로  '사람이 나타났다' 를 출력
+    if len(results[0].boxes.xyxy.tolist()) > 0:
+        if i%60==0:
+            print('사람 감지')
+
+
     # YOLO 가 탐지한 화면을 보여주기
 
     cv2.imshow('YOLO CCTV',frame)

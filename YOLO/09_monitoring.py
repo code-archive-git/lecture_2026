@@ -1,0 +1,39 @@
+import cv2
+from ultralytics import YOLO
+from datetime import datetime
+import os
+
+# opencv, yolo 호출
+cap = cv2.VideoCapture(0)
+model = YOLO('yolo26n.pt')
+save_path = 'C:/img'
+
+if not os.path.isdir(save_path):
+    print(f'{save_path} 경로 폴더 없음, 생성 시작')
+    os.makedirs(save_path)
+
+if not cap.isOpened():
+    print('비디오에 이상이 있습니다.')
+    exit()
+
+i = 0
+while True:
+    i += 1 # i=i+1
+
+    success, frame = cap.read()
+
+    if not success:
+        print('카메라에 문제가 생겼습니다.')
+        break
+
+    # YOLO 를 이용해서 사람을 탐지
+    # 사람이 탐지되면 print() 로  '사람이 나타났다' 를 출력
+    # YOLO 가 탐지한 화면을 보여주기
+
+    cv2.imshow('YOLO CCTV',frame)
+
+    if cv2.waitKey(1) & 0xff == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()

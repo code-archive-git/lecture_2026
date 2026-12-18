@@ -42,8 +42,7 @@ while True:
 
 
     # YOLO 가 탐지한 화면을 보여주기
-
-    cv2.imshow('YOLO CCTV',frame)
+    cv2.imshow('YOLO CCTV',results[0].plot())
 
     if cv2.waitKey(1) & 0xff == ord('q'):
         break

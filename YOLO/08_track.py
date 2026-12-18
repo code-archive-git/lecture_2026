@@ -19,14 +19,24 @@ while True:
         print('더이상 읽어올 프레임이 없습니다.')
         break
 
-    results = model.predict(
+    results = model.track(
         frame,
         conf=0.5,
         imgsz=[480,640],
         show=False,
         verbose=False,
-        classes=[0,2]
+        classes=[0,2],
+        persist=True # 이전 프레임의 객체 ID 를 기억하여 부드럽게 추적
     )
+    print(results[0].boxes)
+    # results = model.predict(
+    #     frame,
+    #     conf=0.5,
+    #     imgsz=[480,640],
+    #     show=False,
+    #     verbose=False,
+    #     classes=[0,2]
+    # )
 
     ano_frame = results[0].plot()
     resize_frame = cv2.resize(ano_frame,(480,640))

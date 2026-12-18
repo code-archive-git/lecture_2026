@@ -36,3 +36,17 @@ while True:
         verbose=False,
         classes=[0,2] # 탐지하고 싶은 클래스 명시
     )
+
+    # YOLO 가 그런 프레임을 가져와서 opencv  화면에 그린다.
+    annotated_frame = results[0].plot()
+    resize_frame = cv2.resize(annotated_frame,(480,640)) # 실제이미지를 줄인다.
+    cv2.imshow("YOLO 동영상 추적",resize_frame)
+
+    # 1/1000초 마다 체크하여 q키를 누르면 종료
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+# 카메라를 놔주고
+cap.release()
+# 창은 닫는다.
+cv2.destroyAllWindows()
